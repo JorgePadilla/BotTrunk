@@ -114,6 +114,15 @@ class McpControllerTest < ActionDispatch::IntegrationTest
     assert_match "fixed amounts", odd["content"][0]["text"]
   end
 
+  test "the deposit quote says deposits are arranged by email, not bought per call" do
+    Catalog::Service.treat_all_live = false
+    payload = JSON.parse(rpc("tools/call", { name: "bottrunk_quote_deposit", arguments: { amount_hnl: 1000 } })["result"]["content"][0]["text"])
+    assert_equal false, payload["callable"]
+    assert_match "hello@bottrunk.com", payload["how_to_buy"]
+  ensure
+    Catalog::Service.treat_all_live = true
+  end
+
   test "order status is readable by token and says nothing about the bank account" do
     order = DepositOrder.create!(service_slug: "deposit-bac-1000", amount_hnl: 1000, price_atomic: 42_510_122, rate_hnl_per_usd: 24.7,
                                  fee_bps: 500, beneficiary_name: "María Pérez", account_number: "123456789", status: "pending")

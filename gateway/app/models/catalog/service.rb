@@ -142,10 +142,14 @@ module Catalog
   end
 
   Service::SEED = [
+    # The deposit tiers are on request, not sold per call: taking USDC and
+    # having a person pay a bank account on the buyer's behalf looks like money
+    # transmission, so each one is arranged by email until that is settled.
     *[ 1_000, 2_500, 5_000, 10_000 ].map do |hnl|
       pretty = hnl.to_s.reverse.scan(/\d{1,3}/).join(",").reverse
       Service.new(
         slug: "deposit-bac-#{hnl}", name: "Deposit L#{pretty} to a BAC account", category: "Payments", provider: "Human-fulfilled",
+        status: "on_request",
         fulfiller: "Fulfillers::DepositBac", price_hnl: hnl, family: "deposit-bac", family_label: "Pay a person's bank account",
         family_summary: "Put money in a person's bank account. A human makes the transfer within 24 hours and returns the receipt reference. Live corridor: BAC Credomatic accounts, paid in lempiras.",
         summary: "Send L#{pretty} in lempiras to any BAC Credomatic account. A person makes the transfer within 24 hours and you get the receipt.",

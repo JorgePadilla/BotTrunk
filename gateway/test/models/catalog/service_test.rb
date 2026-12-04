@@ -19,4 +19,18 @@ class Catalog::ServiceTest < ActiveSupport::TestCase
   ensure
     Catalog::Service.treat_all_live = true
   end
+
+  # Taking USDC and having a person pay a bank account for the buyer looks like
+  # money transmission, so no deposit tier may be sold per call until that is
+  # settled: each one answers 503 and is arranged by email.
+  test "bank deposits are on request, never sold per call" do
+    Catalog::Service.treat_all_live = false
+
+    deposits = Catalog::Service.all.select { |s| s.slug.start_with?("deposit-bac-") }
+    assert_equal 4, deposits.size
+    assert deposits.all?(&:on_request?)
+    assert deposits.none?(&:live?)
+  ensure
+    Catalog::Service.treat_all_live = true
+  end
 end
