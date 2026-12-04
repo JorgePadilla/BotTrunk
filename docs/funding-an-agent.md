@@ -18,7 +18,7 @@ send it), holding:
 | | Amount | What it is for |
 |---|---|---|
 | ALGO | **0.3** (about $0.10) | Algorand charges rent, not per-call fees. See *Why ALGO* below. |
-| USDC | whatever you want the agent to spend | Most data services cost $0.02–$0.09 per call. |
+| USDC | whatever you want the agent to spend | Most data services cost $0.01–$0.03 per call. |
 
 Two things worth checking before you send anything:
 

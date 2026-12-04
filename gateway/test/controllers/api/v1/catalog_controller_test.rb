@@ -12,7 +12,7 @@ module Api
         assert_equal Catalog::Service.all.size, services.size
 
         scrape = services.find { |s| s["slug"] == "scrape-markdown" }
-        assert_equal "90000", scrape["price"]["amount"]
+        assert_equal "10000", scrape["price"]["amount"]
         assert_equal "https://api.bottrunk.com/s/scrape-markdown", scrape["endpoint"]
         assert_equal "url", scrape["inputs"][0]["name"]
         assert_equal "live", scrape["status"]

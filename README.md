@@ -20,7 +20,7 @@ claude mcp add bottrunk -- npx -y bottrunk-mcp     # Claude Code
 
 Steps for Claude Desktop, Cursor, VS Code, Cline, Windsurf, Zed, OpenClaw, Hermes Agent, Goose, the OpenAI Agents SDK and LangChain: [bottrunk.com/connect](https://bottrunk.com/connect).
 
-Ask the agent *"what can you buy on BotTrunk?"* (free), then *"scrape https://example.com/pricing to markdown"* — it costs 0.09 USDC, paid from the agent's own wallet, and comes back with the transaction id. Details, caps and configuration in [`mcp-hub/README.md`](mcp-hub/README.md).
+Ask the agent *"what can you buy on BotTrunk?"* (free), then *"scrape https://example.com/pricing to markdown"* — it costs 0.01 USDC, paid from the agent's own wallet, and comes back with the transaction id. Details, caps and configuration in [`mcp-hub/README.md`](mcp-hub/README.md).
 
 **No install?** Point any client that takes a remote MCP server at `https://mcp.bottrunk.com/mcp` — five free read-only tools (catalog, service, live payment instructions, deposit quote, order status). It holds no keys, so it can price the work but never spend; an agent that signs its own transfers answers the endpoint's 402 itself.
 
@@ -42,11 +42,11 @@ Only the settle touches the chain. If the service fails, settle is never called 
 
 | Service | Price | Status |
 |---|---|---|
-| **Pay someone in Honduras** — `deposit-bac-1000` … `-10000`: lempiras into any BAC Credomatic account, transferred by a person within 24 h, receipt reference returned | day's BCH rate + 5 % (≈ $42 for L1,000) | **live** |
-| `scrape-markdown` — any public page as clean, LLM-ready markdown | 0.09 USDC | **live** |
-| `scrape-markdown-js` — the same, after the page's JavaScript has run | 0.29 USDC | **live** |
-| `screenshot-url` — a PNG of a page as a browser renders it, base64 | 0.08 USDC | **live** |
-| `pdf-url` — a page printed to PDF by a real browser, base64 | 0.10 USDC | **live** |
+| **Pay someone in Honduras** — `deposit-bac-1000` … `-10000`: lempiras into any BAC Credomatic account, transferred by a person within 24 h, receipt reference returned | day's BCH rate + 5 % (≈ $42 for L1,000) | on request (by email) |
+| `scrape-markdown` — any public page as clean, LLM-ready markdown | 0.01 USDC | **live** |
+| `scrape-markdown-js` — the same, after the page's JavaScript has run | 0.03 USDC | **live** |
+| `screenshot-url` — a PNG of a page as a browser renders it, base64 | 0.02 USDC | **live** |
+| `pdf-url` — a page printed to PDF by a real browser, base64 | 0.02 USDC | **live** |
 | `page-metadata` — title, description, OpenGraph, favicon, feeds | 0.02 USDC | **live** |
 | `extract-links` — every link, absolute, de-duplicated, internal vs external | 0.02 USDC | **live** |
 | `url-health` — status, redirect chain, timings, TLS issuer and expiry | 0.02 USDC | **live** |

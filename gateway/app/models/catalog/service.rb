@@ -174,7 +174,7 @@ module Catalog
       slug: "scrape-markdown", name: "Scrape URL to Markdown", category: "Data", provider: "By BotTrunk", fulfiller: "Fulfillers::ScrapeMarkdown",
       summary: "Any public page as clean, LLM-ready markdown.",
       description: "Any public page as clean, LLM-ready markdown. Nav, scripts and footers stripped; links and structure preserved. Optional CSS selector to scope the extraction.",
-      price_usdc: 0.09,
+      price_usdc: 0.01,
       behaviour: [
         [ "What is stripped", "`script`, `style`, `noscript`, `nav`, `footer`, `header`, `aside`, `form`, `iframe`, `svg`, `template` — removed before conversion, so their text never reaches you." ],
         [ "What is kept", "Headings, paragraphs, lists, tables, links and emphasis, as GitHub-flavored markdown. Runs of blank lines are collapsed." ],
@@ -199,7 +199,7 @@ module Catalog
       slug: "scrape-markdown-js", name: "Scrape URL to Markdown (rendered)", category: "Data", provider: "By BotTrunk", fulfiller: "Fulfillers::ScrapeMarkdownJs",
       summary: "Any page as clean markdown, after its JavaScript has run.",
       description: "The same clean, LLM-ready markdown as scrape-markdown, except the page is loaded in a real browser first. Use it on anything that builds its content client-side — single-page apps, dashboards, most modern pricing pages — where a plain HTTP fetch returns an empty shell. Optional CSS selector to scope the extraction, and an optional selector to wait for before the page is read.",
-      price_usdc: 0.29,
+      price_usdc: 0.03,
       behaviour: [
         [ "When to pay for this", "Only when plain `scrape-markdown` comes back thin or empty. If the page ships its content in the HTML, that one is a third of the price and returns the same markdown." ],
         [ "What is stripped", "Identical to `scrape-markdown`: `script`, `style`, `noscript`, `nav`, `footer`, `header`, `aside`, `form`, `iframe`, `svg`, `template` — same pipeline, different source." ],
@@ -223,7 +223,7 @@ module Catalog
       slug: "screenshot-url", name: "Screenshot a page", category: "Data", provider: "By BotTrunk", fulfiller: "Fulfillers::ScreenshotUrl",
       summary: "A PNG of any page as a browser renders it, base64 in the response.",
       description: "A picture of a page, taken in a real browser after its JavaScript has run. An agent cannot look at a page; this is the closest it gets — checking that a deploy renders, that a banner says what it claims, or handing a person an image of what the agent found. Viewport is yours to set, or capture the full scrolling page.",
-      price_usdc: 0.08,
+      price_usdc: 0.02,
       behaviour: [
         [ "What comes back", "The PNG as base64 in `image_base64`, with the real pixel size read off the file. Base64 is about a third larger than the file itself; budget for that." ],
         [ "Size limit", "A render over 1.5 MB is refused with 422 and not charged, rather than returning a JSON body nobody wants. Narrow the viewport or drop `full_page` and try again." ],
@@ -251,7 +251,7 @@ module Catalog
       slug: "pdf-url", name: "Page to PDF", category: "Data", provider: "By BotTrunk", fulfiller: "Fulfillers::PdfUrl",
       summary: "Any page printed to PDF by a real browser, base64 in the response.",
       description: "A page printed to PDF the way a browser prints it, after its JavaScript has run — an invoice, a receipt, a terms page as it stood on the day. The paper a person keeps, produced by an agent that cannot print. Choose the paper size and orientation; backgrounds are printed.",
-      price_usdc: 0.10,
+      price_usdc: 0.02,
       behaviour: [
         [ "What comes back", "The PDF as base64 in `pdf_base64`. Base64 is about a third larger than the file itself; budget for that." ],
         [ "Size limit", "A document over 1.5 MB is refused with 422 and not charged. Long pages hit this before short ones do." ],

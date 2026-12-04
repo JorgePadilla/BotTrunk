@@ -8,7 +8,7 @@ class Catalog::ServiceCardComponentTest < ViewComponent::TestCase
 
     assert_selector "a[href='/s/scrape-markdown']"
     assert_text "Scrape URL to Markdown"
-    assert_text "$0.09"
+    assert_text "$0.01"
     assert_text "per call"
     assert_no_text "p50"
     assert_text "By BotTrunk"
