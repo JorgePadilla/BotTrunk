@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Notifications
-  # One email a day with the state of the business: what is still waiting,
+  # One email a day, on days something happened, with the state of the business: what is still waiting,
   # what moved, what was earned. The per-order alert says "go do this now";
   # the digest is the thing you read with coffee and notice that an order from
   # yesterday is still sitting there.
@@ -12,7 +12,15 @@ module Notifications
     WINDOW = 24.hours
 
     Report = Data.define(:generated_at, :queue, :oldest, :delivered, :refunded, :calls, :volume, :commission, :inquiries, :owed_hnl, :jobs, :oldest_job,
-                         :outside_calls, :outside_payers, :owed_to_sellers)
+                         :outside_calls, :outside_payers, :owed_to_sellers) do
+      # Nothing waiting, nothing moved, nobody outside paid, nobody asked.
+      # Our own calls don't count: they are not news. A daily email that says
+      # "nothing" teaches you to stop reading it, so on a quiet day none goes.
+      def quiet?
+        queue.empty? && jobs.empty? && delivered.empty? && refunded.empty? && inquiries.empty? &&
+          outside_calls.zero? && owed_to_sellers <= 0
+      end
+    end
 
     def initialize(now: Time.current)
       @now = now
@@ -22,7 +30,7 @@ module Notifications
       current = report
       # Sent now, not later: this runs in a cron container that exits seconds
       # from here, with nothing left alive to drain a queue.
-      Deliver.now(AdminMailer.with(report: current.to_h).digest) if ApplicationMailer.admin_address
+      Deliver.now(AdminMailer.with(report: current.to_h).digest) if ApplicationMailer.admin_address && !current.quiet?
       Result.success(report: current)
     end
 

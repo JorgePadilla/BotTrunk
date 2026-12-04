@@ -60,22 +60,37 @@ module Notifications
       assert_match "$1.00 USDC to sellers", ActionMailer::Base.deliveries.last.text_part.body.to_s
     end
 
-    test "an empty day still produces a report and an email" do
+    test "a quiet day still produces a report but sends no email" do
       with_admin_email do
         report = DailyDigest.new.call[:report]
 
+        assert report.quiet?
         assert_empty report.queue
         assert_equal 0, report.calls
         assert_nil report.oldest
       end
 
-      assert_equal 1, ActionMailer::Base.deliveries.size
+      assert_empty ActionMailer::Base.deliveries
+    end
+
+    test "our own paid calls alone do not make a day worth an email" do
+      Call.create!(service_slug: "page-kind", pay_to: "GATEWAY", network: "algorand:x", asset: "31566704", amount: 20_000, commission: 3_000,
+                   seller_amount: 17_000, payer_address: Rails.configuration.x402.own_payers.first, transaction_id: "OWN1", status: "settled")
+
+      with_admin_email do
+        report = DailyDigest.new.call[:report]
+        assert_equal 1, report.calls
+        assert report.quiet?
+      end
+
+      assert_empty ActionMailer::Base.deliveries
     end
 
     # The cron container exits seconds after this returns. A queued job would
     # die with it — which is exactly what happened on Sep 12: enqueued at
     # 09:01:24, process gone at 09:01:26, no email, exit status 0.
     test "the digest is sent, not enqueued, because nothing survives to run it" do
+      build_order(amount_hnl: 1_000)
       with_admin_email do
         assert_no_enqueued_emails { DailyDigest.new.call }
       end

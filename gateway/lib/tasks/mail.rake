@@ -5,7 +5,7 @@ namespace :mail do
   task digest: :environment do
     result = Notifications::DailyDigest.new.call
     report = result[:report]
-    puts "[mail:digest] #{report.queue.size} waiting, #{report.calls} calls, #{report.volume} µUSDC in the last 24 h"
+    puts "[mail:digest] #{report.queue.size} waiting, #{report.calls} calls, #{report.volume} µUSDC in the last 24 h#{' — quiet day, nothing sent' if report.quiet?}"
   end
 
   desc "Send one of each email to ADMIN_EMAIL (real records when there are any, samples otherwise). Writes nothing."
