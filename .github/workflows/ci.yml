@@ -12,7 +12,9 @@ concurrency:
 jobs:
   gateway:
     name: Gateway (tests, lint, security)
-    runs-on: ubuntu-latest
+    # Pinned: setup-ruby builds only the newest 3.3.x for ubuntu-26.04, and
+    # .ruby-version (3.3.9) must match the Dockerfile Render deploys.
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: gateway
