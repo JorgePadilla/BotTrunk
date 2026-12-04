@@ -58,6 +58,15 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[href='/sell']"
   end
 
+  test "the catalog opens with business verification, and the on-request payments come last" do
+    get root_url
+    headings = css_select("h2").map { |h| h.text.strip } & Catalog::Service.categories
+    assert_equal "Verification", headings.first
+    assert_equal "Payments", headings.last
+    # The section shows a few cards; the verification check must be one of them.
+    assert_select "section a[href='/s/verify-business-hn']"
+  end
+
   test "index groups into sections, capped, with a way to the rest of each one" do
     get root_url
     assert_select "h2", text: "Payments"

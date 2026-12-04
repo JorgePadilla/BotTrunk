@@ -13,9 +13,9 @@ module Ledger
 
       call = result[:call].reload
       assert_equal "scrape-markdown", call.service_slug
-      assert_equal 90_000, call.amount
-      assert_equal 13_500, call.commission
-      assert_equal 76_500, call.seller_amount
+      assert_equal 10_000, call.amount
+      assert_equal 1_500, call.commission
+      assert_equal 8_500, call.seller_amount
       assert_equal "TX9", call.transaction_id
       assert_equal "PAYER1", call.payer_address
       assert_equal 812, call.upstream_latency_ms

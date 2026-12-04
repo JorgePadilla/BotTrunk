@@ -63,7 +63,7 @@ class McpControllerTest < ActionDispatch::IntegrationTest
     slugs = payload["services"].map { |s| s["slug"] }
     assert_includes slugs, "scrape-markdown"
     assert_includes slugs, "deposit-bac-1000"
-    assert_equal "0.090000", payload["services"].find { |s| s["slug"] == "scrape-markdown" }["price_usdc"]
+    assert_equal "0.010000", payload["services"].find { |s| s["slug"] == "scrape-markdown" }["price_usdc"]
 
     filtered = JSON.parse(rpc("tools/call", { name: "bottrunk_catalog", arguments: { category: "payments" } })["result"]["content"][0]["text"])
     assert filtered["services"].any? { |s| s["slug"].start_with?("deposit-bac") }
@@ -80,7 +80,7 @@ class McpControllerTest < ActionDispatch::IntegrationTest
 
   test "payment instructions carry the real x402 requirements" do
     payload = JSON.parse(rpc("tools/call", { name: "bottrunk_payment_instructions", arguments: { slug: "scrape-markdown" } })["result"]["content"][0]["text"])
-    assert_equal "90000", payload["payment_requirements"]["amount"]
+    assert_equal "10000", payload["payment_requirements"]["amount"]
     assert_equal TEST_PAY_TO, payload["payment_requirements"]["payTo"]
     assert_equal "x402-global-challenge", payload["payment_requirements"]["extra"]["tag"]
     assert_equal 5, payload["steps"].size
@@ -112,6 +112,15 @@ class McpControllerTest < ActionDispatch::IntegrationTest
     odd = rpc("tools/call", { name: "bottrunk_quote_deposit", arguments: { amount_hnl: 3333 } })["result"]
     assert odd["isError"]
     assert_match "fixed amounts", odd["content"][0]["text"]
+  end
+
+  test "the deposit quote says deposits are arranged by email, not bought per call" do
+    Catalog::Service.treat_all_live = false
+    payload = JSON.parse(rpc("tools/call", { name: "bottrunk_quote_deposit", arguments: { amount_hnl: 1000 } })["result"]["content"][0]["text"])
+    assert_equal false, payload["callable"]
+    assert_match "hello@bottrunk.com", payload["how_to_buy"]
+  ensure
+    Catalog::Service.treat_all_live = true
   end
 
   test "order status is readable by token and says nothing about the bank account" do

@@ -143,7 +143,9 @@ module Mcp
         },
         delivery: "A person makes the transfer to the beneficiary's BAC Credomatic account in Honduras within 24 hours and returns the bank receipt reference.",
         required_input: { beneficiary_name: "string", account_number: "digits only" },
-        note: "The price moves with the reference rate; the 402 at the moment you pay is authoritative."
+        note: "The price moves with the reference rate; the 402 at the moment you pay is authoritative.",
+        callable: tier.live?,
+        how_to_buy: tier.live? ? "POST #{tier.endpoint_url} and answer the 402." : "Not sold per call: the endpoint answers 503. Write to hello@bottrunk.com to arrange a deposit."
       )
     end
 

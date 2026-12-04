@@ -8,6 +8,13 @@ The working roadmap. It used to live only as a Claude.ai project doc (`claude/pl
 - **Phase 1 — in progress.** MainNet, the MCP hub and a real catalog are live; seller self-service is not.
 - **Challenge:** final submission sent before the Sep 29 deadline. Next dates: shortlist **Oct 9**, final presentation **Nov 2** (virtual). Leaderboard volume keeps counting until the review. See [challenge.md](challenge.md).
 
+## Autopilot and the kill rule (decided Dec 3, 2026)
+
+Market research on Dec 3 found that real, independent x402 spending is about $70–100K a month across the whole ecosystem, so a 15% take cannot reach $5K a month this year. BotTrunk had zero outside paid calls and its distribution was never done. Decision: a few small changes, then leave it running on its own.
+
+- Bank deposits (`deposit-bac-*`) are on request, not sold per call, until the money-transmission question is settled.
+- **Review on January 1, 2027.** If by then there are fewer than **10 paid calls from outside wallets** (`/admin/stats` → *Outside usage*) **and** no business-verification inquiries, shut BotTrunk down. Keep the domain and the repo.
+
 ## Phase 1 — Live marketplace (Sept → Oct 2026)
 
 Goal: a public MainNet marketplace that other people's agents actually use, and a path for outside sellers.

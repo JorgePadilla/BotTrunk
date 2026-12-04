@@ -12,7 +12,7 @@ module Payments
       assert_equal "exact", req.scheme
       assert_equal TESTNET[:caip2], req.network
       assert_equal TESTNET[:usdc_asa], req.asset
-      assert_equal 90_000, req.amount # $0.09 in µUSDC
+      assert_equal 10_000, req.amount # $0.01 in µUSDC
       assert_equal TEST_PAY_TO, req.pay_to
       assert_equal "https://api.bottrunk.test/s/scrape-markdown", req.resource
       assert_equal 6, req.extra[:decimals]
@@ -29,7 +29,7 @@ module Payments
         assert_equal "0x036CbD53842c5426634e7929541eC2318f3dCF7e", base.asset
         assert_equal NetworkHelpers::BASE_PAY_TO, base.pay_to
         assert_equal({ tag: "x402-global-challenge", name: "USDC", version: "2" }, base.extra)
-        assert_equal 90_000, base.amount, "the same µUSDC price on every network"
+        assert_equal 10_000, base.amount, "the same µUSDC price on every network"
 
         solana = accepts[2]
         assert_equal "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU", solana.asset
@@ -50,7 +50,7 @@ module Payments
 
     test "serializes with x402 field names and a string amount" do
       h = requirements_for.to_h
-      assert_equal "90000", h[:amount]
+      assert_equal "10000", h[:amount]
       assert_equal TEST_PAY_TO, h[:payTo]
       assert_equal 60, h[:maxTimeoutSeconds]
       assert_equal "application/json", h[:mimeType]
@@ -61,7 +61,7 @@ module Payments
     test "the listed description says what you get, the exact price and that no account is needed" do
       description = requirements_for.description
       assert description.start_with?(service.description)
-      assert_includes description, "0.09 USDC per call"
+      assert_includes description, "0.01 USDC per call"
       assert_includes description, "No account or API key"
 
       email_check = Catalog::Service.find("email-check")

@@ -77,7 +77,7 @@ class AdminMailerTest < ActionMailer::TestCase
       mail = AdminMailer.with(request: build_request(service_slug: "scrape-markdown")).new_request
 
       assert_match "Scrape URL to Markdown", mail.subject
-      assert_match "$0.09", mail.html_part.body.to_s
+      assert_match "$0.01", mail.html_part.body.to_s
     end
   end
 

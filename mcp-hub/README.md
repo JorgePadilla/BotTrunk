@@ -76,7 +76,7 @@ claude mcp add bottrunk -- npx -y bottrunk-mcp
 }
 ```
 
-Restart the client. Ask the agent *"what can you buy on BotTrunk?"* and then *"scrape https://example.com/pricing to markdown"* — the first is free, the second costs 0.09 USDC and comes back with the transaction id.
+Restart the client. Ask the agent *"what can you buy on BotTrunk?"* and then *"scrape https://example.com/pricing to markdown"* — the first is free, the second costs 0.01 USDC and comes back with the transaction id.
 
 ## Other clients
 

@@ -12,7 +12,7 @@ module Api
         assert_equal Catalog::Service.all.size, services.size
 
         scrape = services.find { |s| s["slug"] == "scrape-markdown" }
-        assert_equal "90000", scrape["price"]["amount"]
+        assert_equal "10000", scrape["price"]["amount"]
         assert_equal "https://api.bottrunk.com/s/scrape-markdown", scrape["endpoint"]
         assert_equal "url", scrape["inputs"][0]["name"]
         assert_equal "live", scrape["status"]
@@ -26,7 +26,7 @@ module Api
 
         assert_equal "on_request", services.find { |s| s["slug"] == "test-on-request" }["status"]
         assert_equal "live", services.find { |s| s["slug"] == "verify-business-hn" }["status"], "human work is payable, not arranged by email"
-        assert_equal "live", services.find { |s| s["slug"] == "deposit-bac-1000" }["status"]
+        assert_equal "on_request", services.find { |s| s["slug"] == "deposit-bac-1000" }["status"], "deposits are arranged by email, not sold per call"
       end
 
       test "a judgment service lists the judge's terms, not the fetch limits it never hits" do
