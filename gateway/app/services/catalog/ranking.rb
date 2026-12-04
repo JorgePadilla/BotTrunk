@@ -16,7 +16,13 @@ module Catalog
   class Ranking
     # Human-fulfilled work first: it is the part of this catalog nobody else
     # can copy, and the cheap utilities read better after it than before it.
-    SECTIONS = %w[Payments Software Procurement Verification Translation Data].freeze
+    # Verification leads (it is the service being tested); Payments goes last,
+    # because its services are on request and cannot be bought right now.
+    SECTIONS = %w[Verification Translation Procurement Software Data Payments].freeze
+
+    # Shown first in their homepage section whatever their traffic: the business
+    # verification check is the offer being tested until the Jan 1 review.
+    FEATURED = %w[verify-business-hn].freeze
 
     Card = Data.define(:primary, :variants, :metrics) do
       def category = primary.category
@@ -38,7 +44,9 @@ module Catalog
 
     # { "Payments" => [Card, …], … } in SECTIONS order, empty ones dropped.
     def sections
-      grouped = cards.group_by(&:category)
+      # Featured cards lead their own section; the order across the whole
+      # catalog stays earned by traffic.
+      grouped = cards.partition { |card| FEATURED.include?(card.primary.slug) }.flatten.group_by(&:category)
       ordered = SECTIONS.filter_map { |name| [ name, grouped[name] ] if grouped[name]&.any? }
       # A category added to the model but not to SECTIONS still gets shown,
       # after the ones we ordered deliberately.
